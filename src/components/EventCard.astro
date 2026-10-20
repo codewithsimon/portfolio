@@ -1,43 +1,55 @@
 ---
 
 import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 
 interface Props {
   title: string;
   date: string;
   location: string;
-  imageUrl: string;
+  imageUrl?: ImageMetadata;
   description: string;
+  sessionTitle?: string;
+  upcoming?: boolean;
   url?: string;
 }
 
-const { 
-  title, 
-  date, 
-  location, 
-  imageUrl, 
+const {
+  title,
+  date,
+  location,
+  imageUrl,
   description,
+  sessionTitle,
+  upcoming = false,
   url = "#"
 } = Astro.props;
 ---
 
-<article class="bg-white dark:bg-dark-700 rounded-xl overflow-hidden shadow-lg transition-transform hover:translate-y-[-5px] hover:shadow-xl">
-  <div class="relative h-56 overflow-hidden">
-    <Image
-      src={imageUrl}
-      alt={title} 
-      class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"  
-      loading="lazy"
-      quality={100} 
-      width={800}
-      height={450}        
-    />
+<article class="h-full flex flex-col bg-white dark:bg-dark-700 rounded-xl overflow-hidden shadow-lg transition-transform hover:translate-y-[-5px] hover:shadow-xl">
+  <a href={url} class="relative h-56 overflow-hidden block bg-dark-900">
+    {imageUrl && (
+      <Image
+        src={imageUrl}
+        alt={title}
+        class="w-full h-full object-cover object-top transition-transform duration-500 hover:scale-105"
+        loading="lazy"
+        quality={100}
+        width={800}
+        height={450}
+      />
+    )}
     <div class="absolute top-4 left-4 bg-primary-600 text-white text-sm font-semibold py-1 px-3 rounded-full">
       {date}
     </div>
-  </div>
-  
-  <div class="p-6">
+    {upcoming && (
+      <div class="absolute top-4 right-4 bg-emerald-500 text-white text-xs font-semibold uppercase tracking-wide py-1 px-3 rounded-full">
+        Upcoming
+      </div>
+    )}
+  </a>
+
+  <div class="p-6 flex flex-col flex-grow">
     <div class="flex items-center mb-4 text-dark-500 dark:text-gray-400">
       <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
@@ -45,18 +57,24 @@ const {
       </svg>
       <span>{location}</span>
     </div>
-    
+
     <h3 class="text-xl font-semibold text-dark-800 dark:text-white mb-3">
       {title}
     </h3>
-    
+
+    {sessionTitle && (
+      <p class="text-primary-400 font-medium italic mb-3">
+        "{sessionTitle}"
+      </p>
+    )}
+
     <p class="text-dark-600 dark:text-gray-300 mb-4 line-clamp-3">
       {description}
     </p>
-    
-    <a 
-      href={url} 
-      class="inline-block py-2 px-4 bg-primary-600 hover:bg-primary-700 text-white rounded-lg transition-colors"
+
+    <a
+      href={url}
+      class="mt-auto self-start inline-block py-2 px-4 bg-primary-600 hover:bg-primary-700 text-white rounded-lg transition-colors"
     >
       Learn More
     </a>

@@ -1,0 +1,27 @@
+---
+// Enables PhotoSwipe on any element with [data-lightbox]. Child <a> tags need
+// href (full image), data-pswp-width and data-pswp-height.
+---
+
+<script>
+  import PhotoSwipeLightbox from 'photoswipe/lightbox';
+  import 'photoswipe/style.css';
+
+  let lightboxes: PhotoSwipeLightbox[] = [];
+
+  function initLightbox() {
+    lightboxes.forEach(lb => lb.destroy());
+    lightboxes = Array.from(document.querySelectorAll<HTMLElement>('[data-lightbox]')).map(gallery => {
+      const lb = new PhotoSwipeLightbox({
+        gallery,
+        children: 'a',
+        bgOpacity: 0.92,
+        pswpModule: () => import('photoswipe'),
+      });
+      lb.init();
+      return lb;
+    });
+  }
+
+  document.addEventListener('astro:page-load', initLightbox);
+</script>

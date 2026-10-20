@@ -13,40 +13,24 @@ import { Image } from 'astro:assets';
 import herosection from '../assets/homepage/hero-section.jpg';
 import hackindia from '../assets/homepage/HackIndia.jpg';
 import azureconference from '../assets/homepage/azure-conference.png';
-import exppertsliveeu2024 from '../assets/events/Experts-Live-Europe-2024.jpeg';
-import wowsummit from '../assets/events/WOW-Summit Hong-Kong.jpg';
-import microsfoftaitour2024 from '../assets/events/Microsoft-AI-Tour.jpg';
 import hollylehman from '../assets/testimonials/holly-lehman.jpeg';
 import isidorakatanic from '../assets/testimonials/isidora-katanic.jpg';
+import { eventBySlug, coverFor, linkFor, upcomingEvents } from '../data/events';
 
 
 // Data for events
-const featuredEvents = [
-  {
-    title: "Experts Live Europe 2024",
-    date: "September 23-25, 2024",
-    location: "Budapest, Hungary",
-    imageUrl: exppertsliveeu2024,
-    description: "I had the privilege of joining a panel at Experts Live Europe 2024 in Budapest to discuss the future of AI in the enterprise and how Azure AI Foundry is shaping that journey.",
-    url: "/blog/on-stage-at-experts-live-europe"
-  },
-  {
-    title: "WOW Summit Hong Kong",
-    date: "September 09, 2025",
-    location: "Hong Kong",
-    imageUrl: wowsummit,
-    description: "I had the privilege of speaking at WOW Summit Hong Kong 2025, where I shared strategies for building cost-effective generative AI workflows on Azure AI Foundry",
-    url: "/blog/wow-summit-hongkong-2025"
-  },
-  {
-    title: "Microsoft AI Tour",
-    date: "Feb 08, 2024",
-    location: "Bengaluru, India",
-    imageUrl: microsfoftaitour2024,
-    description: "Featured speaker on enterprise architecture and strategic technology adoption at Microsoft's flagship conference.",
-    url: "/events/microsoft-build-2024"
-  }
-];
+const featuredEvents = ['microsoft-ignite-2026', 'microsoft-build-2026', 'umbraco-india-festival-2026']
+  .map(slug => eventBySlug(slug)!)
+  .map(event => ({
+    title: event.title,
+    date: event.displayDate,
+    location: event.location,
+    imageUrl: coverFor(event),
+    description: event.description,
+    sessionTitle: event.sessions[0]?.title,
+    upcoming: upcomingEvents.includes(event),
+    url: linkFor(event)
+  }));
 
 // Latest insights
 const latestPosts = [
