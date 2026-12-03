@@ -4,8 +4,15 @@ import Hero from '../components/Hero.astro';
 import SectionTitle from '../components/SectionTitle.astro';
 import BlogCard from '../components/BlogCard.astro';
 
-// Get all blog posts
-const posts = await Astro.glob('./blog/*.md');
+// Get all blog posts, latest first
+const months = ['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
+const toTime = (d = '') => {
+  const m = String(d).match(/([A-Za-z]+)\s+(\d{1,2})\D.*?(\d{4})/);
+  return m ? new Date(+m[3], months.indexOf(m[1].slice(0, 3).toLowerCase()), +m[2]).getTime() : 0;
+};
+const posts = (await Astro.glob('./blog/*.md')).sort(
+  (a, b) => toTime(b.frontmatter.date) - toTime(a.frontmatter.date)
+);
 const categories = ["All", "Gemini", "Azure", "Open AI", "Community", "Technology Trends", "Event"];
 ---
 
