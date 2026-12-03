@@ -5,6 +5,7 @@ import umbracoPoster from '../assets/events/umbraco-india-festival-2026/poster.w
 import expertsLiveEu2024 from '../assets/events/Experts-Live-Europe-2024.jpeg';
 import wowSummit2025 from '../assets/events/WOW-Summit Hong-Kong.jpg';
 import msAiTour2024 from '../assets/events/Microsoft-AI-Tour.jpg';
+import igniteSpeaking from '../assets/events/microsoft-ignite-2026/photos/05-lightning-talk-global-ai-chapter.jpg';
 
 // Proof screenshots (archived copies of the official listings)
 import igniteSpeaker from '../assets/events/microsoft-ignite-2026/proof-speaker-page.png';
@@ -58,7 +59,8 @@ export interface SpeakingEvent {
   quotes?: { text: string; author: string }[];
   videos?: { title: string; youtubeId?: string; linkedinUrn?: string }[];
   officialUrl?: string;
-  blogUrl?: string;
+  blogUrl?: string; // replaces the detail page: cards link straight to the blog
+  writeUpUrl?: string; // blog write-up linked from the detail page
   proofs: Proof[];
 }
 
@@ -71,7 +73,7 @@ const eventData: SpeakingEvent[] = [
     startDate: '2026-11-27',
     displayDate: 'November 27, 2026',
     location: 'New Delhi, India',
-    description: 'Speaking in the AI, Copilot & Automation track at India\'s first flagship Microsoft Modern Workplace conference.',
+    description: 'Spoke in the AI, Copilot & Automation track at India\'s first flagship Microsoft Modern Workplace conference, with a live MCP demo on building secure AI agents.',
     about: [
       'Workplace Ninjas India is the Indian edition of the global Workplace Ninja community, a vendor-neutral, community-driven conference for the Microsoft Modern Workplace. The 2026 edition is the first flagship conference in the country.',
       'Over two days in New Delhi, 160+ IT professionals, architects and security leaders and 30+ Microsoft MVPs come together across tracks on Intune and endpoint management, Windows 365, security and Zero Trust, and AI, Copilot and automation.'
@@ -79,8 +81,15 @@ const eventData: SpeakingEvent[] = [
     sessions: [{ title: 'I Was Building AI Agents the Wrong Way. Secure AI Starts with MCP.' }],
     sessionSummary: [
       'Most of us started building AI agents by wiring tools straight into prompts, and it works until you have to secure it. In this session I share how I used to build agents, where that approach breaks down, and how the Model Context Protocol (MCP) gives agents a cleaner and safer way to reach tools and data.',
-      'For an audience of IT pros and security leaders, the focus is on what secure-by-design agents look like in practice: clear boundaries between the model and the systems it touches, controlled access to tools, and patterns you can take back to your own organisation.'
+      'For an audience of IT pros and security leaders, the focus is on what secure-by-design agents look like in practice: clear boundaries between the model and the systems it touches, controlled access to tools, and patterns you can take back to your own organisation.',
+      'Most of the session was a live demo in VS Code: a small Python MCP server exposing project tools, wired into an agent step by step, so the audience could see exactly where the security boundaries sit.'
     ],
+    highlights: [
+      'Spoke in the AI, Copilot & Automation track at India\'s first flagship Workplace Ninjas conference',
+      'Live-coded an MCP server and showed how to give agents controlled, auditable access to tools',
+      'Joined 30+ Microsoft MVPs and community speakers from India and around the world'
+    ],
+    writeUpUrl: '/blog/workplace-ninjas-india-2026',
     officialUrl: 'https://www.wpninjas-india.com/',
     proofs: [
       { image: ninjasAgenda, caption: `Session listing on the official agenda (wpninjas-india.com/agenda). ${CAPTURED}` },
@@ -93,6 +102,7 @@ const eventData: SpeakingEvent[] = [
     startDate: '2026-11-17',
     displayDate: 'November 17-20, 2026',
     location: 'San Francisco, USA',
+    cover: igniteSpeaking,
     description: 'Co-led the hands-on lab "Building multi-agent systems. Lost in San Francisco" for 328 attendees, plus two lightning talks at Microsoft\'s flagship event.',
     about: [
       'Microsoft Ignite is Microsoft\'s flagship annual conference for business leaders, IT pros, developers and partners. It is where Microsoft lays out its AI and cloud roadmap, with keynotes, breakout sessions, hands-on labs and expert meetups.',
@@ -101,7 +111,8 @@ const eventData: SpeakingEvent[] = [
     sessions: [
       { title: 'Building multi-agent systems. Lost in San Francisco', format: 'Hands-on Lab (LAB667)' },
       { title: 'Running a Global AI Chapter', format: 'Lightning Talk (LTG1434)' },
-      { title: 'From Blog to Workshop', format: 'Lightning Talk (LTG1435)' }
+      { title: 'From Blog to Workshop', format: 'Lightning Talk (LTG1435)' },
+      { title: 'Find Your Community booth', format: 'Booth Duty' }
     ],
     sessionSummary: [
       '"Building multi-agent systems. Lost in San Francisco" is a hands-on lab with a story: you are lost in San Francisco with a deadline to make it to Ignite, and you code an AI agent to get you there. Step by step, attendees used Foundry Agent Service, Foundry IQ and Foundry Tools to design an agent that reasons, acts and adapts in real time, integrating MCP tools to solve challenges along the way, and left with hands-on experience building and orchestrating production-ready agentic systems.',
@@ -122,6 +133,7 @@ const eventData: SpeakingEvent[] = [
       { youtubeId: 'XT3N0W30bso', title: 'We Built AI Agents to Escape San Francisco | Microsoft Ignite' },
       { linkedinUrn: 'urn:li:ugcPost:7527497026469777408', title: 'My Microsoft Ignite 2026 video on LinkedIn' }
     ],
+    writeUpUrl: '/blog/microsoft-ignite-2026',
     officialUrl: 'https://ignite.microsoft.com/en-US/speakers/177730559163ignite27-1790687289230001DT1B?source=/speakers',
     proofs: [
       { image: igniteSpeaker, caption: `Speaker profile and sessions on ignite.microsoft.com. ${CAPTURED}` },
@@ -258,7 +270,7 @@ const eventData: SpeakingEvent[] = [
     about: [
       'The Microsoft AI Tour is a global series of free, one-day events where Microsoft and its community show how organisations can put AI to work, with keynotes, breakout sessions and hands-on workshops.'
     ],
-    sessions: [],
+    sessions: [{ title: 'Enterprise architecture and strategic technology adoption', format: 'Featured Speaker' }],
     sessionSummary: [
       'Featured speaker on enterprise architecture and strategic technology adoption.'
     ],
