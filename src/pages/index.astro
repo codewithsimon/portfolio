@@ -13,6 +13,7 @@ import { Image } from 'astro:assets';
 import herosection from '../assets/homepage/hero-section.jpg';
 import hackindia from '../assets/homepage/HackIndia.jpg';
 import azureconference from '../assets/homepage/azure-conference.png';
+import agentcourse from '../assets/homepage/ai-agent-skills-and-mcp-course.png';
 import hollylehman from '../assets/testimonials/holly-lehman.jpeg';
 import isidorakatanic from '../assets/testimonials/isidora-katanic.jpg';
 import { eventBySlug, coverFor, linkFor, upcomingEvents } from '../data/events';
@@ -82,6 +83,20 @@ const featuredTestimonials = [
   }
 ];
 
+// Featured LinkedIn Learning course
+const featuredCourse = {
+  title: "AI Agent Skills and MCP: Building the Right AI Agent Pattern",
+  description: "Learn when to give an agent reusable behavior with skills, when to connect it to tools and live data with Model Context Protocol (MCP), and when to combine both. Build the same workflow with prompts, skills, MCP, and a hybrid approach.",
+  url: "https://www.linkedin.com/learning/ai-agent-skills-and-mcp-building-the-right-ai-agent-pattern",
+  blogSlug: "ai-agent-skills-and-mcp-linkedin-learning-course",
+  stats: [
+    { number: "54m", label: "Duration" },
+    { number: "19", label: "Videos" },
+    { number: "Intermediate", label: "Skill Level" },
+    { number: "Certificate", label: "Of Completion" }
+  ]
+};
+
 // HackIndia Stats
 const hackIndiaStats = [
   { number: "30+", label: "Hackathons Organized" },
@@ -132,6 +147,71 @@ const azureConfStats = [
 
   <!-- Client Logos Section -->
   <ClientLogos />
+
+  <!-- Featured LinkedIn Learning Course -->
+  <section class="py-16 bg-dark-900">
+    <div class="container mx-auto px-4 lg:px-8">
+      <div class="max-w-6xl mx-auto rounded-3xl p-8 lg:p-12 bg-gradient-to-r from-[#0B2A6F] via-[#0A3D91] to-[#0A66C2] shadow-2xl grid grid-cols-1 lg:grid-cols-5 gap-10 items-center">
+        <a
+          href={featuredCourse.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="lg:col-span-2 block group"
+          data-aos="fade-right"
+        >
+          <Image
+            src={agentcourse}
+            alt={featuredCourse.title}
+            class="w-full rounded-xl shadow-2xl ring-1 ring-white/20 transition-transform group-hover:-translate-y-1"
+            quality={100}
+          />
+        </a>
+
+        <div class="lg:col-span-3" data-aos="fade-left">
+          <div class="flex flex-wrap items-center gap-3 mb-4">
+            <span class="inline-flex items-center gap-2 pl-2 pr-4 py-1.5 bg-white rounded-full shadow-lg">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 text-[#0A66C2]" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+              </svg>
+              <span class="text-[#0A3D91] font-bold">LinkedIn Learning</span>
+            </span>
+            <span class="text-white/80 text-xs font-semibold uppercase tracking-wider">My Latest Course</span>
+          </div>
+          <h2 class="text-2xl lg:text-3xl font-bold mb-4 text-white">
+            {featuredCourse.title}
+          </h2>
+          <p class="text-blue-100 mb-6">
+            {featuredCourse.description}
+          </p>
+
+          <div class="flex flex-wrap gap-2 mb-6">
+            {featuredCourse.stats.map(stat => (
+              <span class="px-3 py-1 bg-white/10 text-white text-sm rounded-full">
+                <strong>{stat.number}</strong> {stat.label}
+              </span>
+            ))}
+          </div>
+
+          <div class="flex flex-wrap gap-3">
+            <a
+              href={featuredCourse.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="py-2.5 px-6 bg-white hover:bg-blue-50 text-[#0A3D91] font-semibold rounded-lg transition-colors"
+            >
+              Watch the Course
+            </a>
+            <a
+              href={`/blog/${featuredCourse.blogSlug}`}
+              class="py-2.5 px-6 border border-white/50 hover:border-white text-white font-medium rounded-lg transition-colors"
+            >
+              Read About It
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- HackIndia Section -->
   <section class="py-32 bg-gradient-to-b from-dark-900 to-dark-800">
