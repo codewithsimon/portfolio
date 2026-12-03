@@ -8,6 +8,7 @@ import msAiTour2024 from '../assets/events/Microsoft-AI-Tour.jpg';
 
 // Proof screenshots (archived copies of the official listings)
 import igniteSpeaker from '../assets/events/microsoft-ignite-2026/proof-speaker-page.png';
+import igniteSessions from '../assets/events/microsoft-ignite-2026/proof-sessions.png';
 import ninjasAgenda from '../assets/events/workplace-ninjas-india-2026/proof-agenda.png';
 import ninjasWebsite from '../assets/events/workplace-ninjas-india-2026/proof-website.png';
 import umbracoLineup from '../assets/events/umbraco-india-festival-2026/proof-lineup.png';
@@ -55,6 +56,7 @@ export interface SpeakingEvent {
   attendees?: string;
   highlights?: string[];
   quotes?: { text: string; author: string }[];
+  videos?: { title: string; youtubeId?: string; linkedinUrn?: string }[];
   officialUrl?: string;
   blogUrl?: string;
   proofs: Proof[];
@@ -91,22 +93,39 @@ const eventData: SpeakingEvent[] = [
     startDate: '2026-11-17',
     displayDate: 'November 17-20, 2026',
     location: 'San Francisco, USA',
-    description: 'Two lightning talks at Microsoft\'s flagship event: running a global AI chapter, and turning one idea into blogs, talks and workshops.',
+    description: 'Co-led the hands-on lab "Building multi-agent systems. Lost in San Francisco" for 328 attendees, plus two lightning talks at Microsoft\'s flagship event.',
     about: [
       'Microsoft Ignite is Microsoft\'s flagship annual conference for business leaders, IT pros, developers and partners. It is where Microsoft lays out its AI and cloud roadmap, with keynotes, breakout sessions, hands-on labs and expert meetups.',
       'The 2026 edition takes place at the Moscone Center in San Francisco.'
     ],
     sessions: [
-      { title: 'Running a Global AI Chapter', format: 'Lightning Talk' },
-      { title: 'From Blog to Workshop', format: 'Lightning Talk' }
+      { title: 'Building multi-agent systems. Lost in San Francisco', format: 'Hands-on Lab (LAB667)' },
+      { title: 'Running a Global AI Chapter', format: 'Lightning Talk (LTG1434)' },
+      { title: 'From Blog to Workshop', format: 'Lightning Talk (LTG1435)' }
     ],
     sessionSummary: [
+      '"Building multi-agent systems. Lost in San Francisco" is a hands-on lab with a story: you are lost in San Francisco with a deadline to make it to Ignite, and you code an AI agent to get you there. Step by step, attendees used Foundry Agent Service, Foundry IQ and Foundry Tools to design an agent that reasons, acts and adapts in real time, integrating MCP tools to solve challenges along the way, and left with hands-on experience building and orchestrating production-ready agentic systems.',
+      'I ran the workshop together with Henk Boelman, Anthony Bartolo, Kasam Shaikh, Mei Lin and Roelant Dieben. 328 people joined us in Room 3011 on Wednesday, November 18, and we spent the session at the desks helping attendees get their agents working.',
       'In "Running a Global AI Chapter" I share lessons from leading the Global AI Community: how to scale programming, how to support local chapter leaders, and how to create an inclusive experience across very different regions.',
-      'In "From Blog to Workshop" I show how MVPs can take one strong idea and turn it into blog posts, talks, workshops, demos and community resources for different audiences and skill levels.'
+      'In "From Blog to Workshop" I show how MVPs can take one strong idea and turn it into blog posts, talks, workshops, demos and community resources for different audiences and skill levels.',
+      'Between sessions I did booth duty at the "Find Your Community" booth, helping attendees use the Community Finder to discover local tech communities near them and get involved.'
+    ],
+    attendees: '328',
+    highlights: [
+      '328 attendees joined the hands-on lab "Building multi-agent systems. Lost in San Francisco" (LAB667)',
+      'Built AI agents with Foundry Agent Service, Foundry IQ, Foundry Tools and MCP',
+      'Co-delivered with Henk Boelman, Anthony Bartolo, Kasam Shaikh, Mei Lin and Roelant Dieben',
+      'Delivered two in-person lightning talks on the Agent Platform stage: "Running a Global AI Chapter" and "From Blog to Workshop"',
+      'Booth duty at the "Find Your Community" booth, connecting attendees with local communities'
+    ],
+    videos: [
+      { youtubeId: 'XT3N0W30bso', title: 'We Built AI Agents to Escape San Francisco | Microsoft Ignite' },
+      { linkedinUrn: 'urn:li:ugcPost:7527497026469777408', title: 'My Microsoft Ignite 2026 video on LinkedIn' }
     ],
     officialUrl: 'https://ignite.microsoft.com/en-US/speakers/177730559163ignite27-1790687289230001DT1B?source=/speakers',
     proofs: [
-      { image: igniteSpeaker, caption: `Speaker profile and sessions on ignite.microsoft.com. ${CAPTURED}` }
+      { image: igniteSpeaker, caption: `Speaker profile and sessions on ignite.microsoft.com. ${CAPTURED}` },
+      { image: igniteSessions, caption: 'Lightning talks LTG1434 and LTG1435 in the official session catalog (ignite.microsoft.com). Captured on 3 Dec 2026' }
     ]
   },
   {
