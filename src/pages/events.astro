@@ -3,43 +3,15 @@ import Layout from '../layouts/Layout.astro';
 import Hero from '../components/Hero.astro';
 import SectionTitle from '../components/SectionTitle.astro';
 import EventCard from '../components/EventCard.astro';
-import { upcomingEvents, pastEvents, coverFor, linkFor } from '../data/events';
+import { events, upcomingEvents, pastEvents, coverFor, linkFor } from '../data/events';
 
-const speakingTopics = [
-  {
-    title: "AI Agents & MCP",
-    icon: "M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0112 15a9.065 9.065 0 00-6.23-.693L5 14.5m14.8.8l1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0112 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5",
-    items: [
-      "Building AI Agents the Right Way with MCP",
-      "Secure AI Starts with MCP",
-      "Tool-Driven AI with Claude and MCP",
-      "Building and Using MCP Servers",
-      "Evaluating and Securing AI Agents"
-    ]
-  },
-  {
-    title: "Microsoft AI Platform",
-    icon: "M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z",
-    items: [
-      "Microsoft Foundry & Agent Service",
-      "Cost-Effective Generative AI Workflows",
-      "AI Toolkit for Visual Studio Code",
-      "GitHub Copilot & Agentic DevOps",
-      "Taking AI from Prototype to Production"
-    ]
-  },
-  {
-    title: "Developer Communities",
-    icon: "M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z",
-    items: [
-      "Running a Global AI Community",
-      "From Blog to Workshop: Repurposing Your Ideas",
-      "So You Want to Become a Microsoft MVP?",
-      "Building Impact Through Developer Communities",
-      "Organizing Hackathons at Scale"
-    ]
-  }
-];
+// One row per session, grouped by event (newest first)
+const glance = events.map(event => ({
+  event,
+  upcoming: upcomingEvents.includes(event),
+  sessions: event.sessions.length > 0 ? event.sessions : [{ title: 'Speaker', format: undefined }]
+}));
+const totalSessions = glance.reduce((n, g) => n + g.sessions.length, 0);
 
 const toCard = (event: (typeof pastEvents)[number], upcoming = false) => ({
   title: event.title,
@@ -82,39 +54,54 @@ const toCard = (event: (typeof pastEvents)[number], upcoming = false) => ({
     </section>
   )}
 
-  <!-- Speaking Topics -->
+  <!-- At a glance -->
   <section class="py-20 bg-gray-50 dark:bg-dark-900">
     <div class="container mx-auto px-4 lg:px-8">
       <SectionTitle
-        title="Speaking Topics"
-        subtitle="Areas of expertise that I frequently present on"
-        alignment="center"
+        title="Speaking at a Glance"
+        subtitle={`${events.length} events and ${totalSessions} sessions, from talks and labs to panels and booth duty`}
       />
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
-        {speakingTopics.map((topic, index) => (
-          <div class="bg-white dark:bg-dark-700 p-8 rounded-xl shadow-lg" data-aos="fade-up" data-aos-delay={index * 100}>
-            <div class="text-primary-600 dark:text-primary-400 mb-4">
-              <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d={topic.icon} />
-              </svg>
-            </div>
-            <h3 class="text-xl font-semibold text-dark-800 dark:text-white mb-3">{topic.title}</h3>
-            <ul class="space-y-2 text-dark-600 dark:text-gray-300">
-              {topic.items.map(item => <li>- {item}</li>)}
-            </ul>
-          </div>
-        ))}
+      <div class="mt-12 overflow-x-auto rounded-xl border border-gray-200 dark:border-dark-600" data-aos="fade-up">
+        <table class="w-full min-w-[960px] text-left text-sm md:text-base">
+          <thead class="bg-gray-100 dark:bg-dark-700 text-dark-800 dark:text-white">
+            <tr>
+              <th scope="col" class="py-4 px-5 font-semibold">Date</th>
+              <th scope="col" class="py-4 px-5 font-semibold">Event</th>
+              <th scope="col" class="py-4 px-5 font-semibold">Session</th>
+              <th scope="col" class="py-4 px-5 font-semibold">Format</th>
+              <th scope="col" class="py-4 px-5 font-semibold">Location</th>
+            </tr>
+          </thead>
+          <tbody class="text-dark-600 dark:text-gray-300">
+            {glance.map(({ event, upcoming, sessions }) => sessions.map((session, i) => (
+              <tr class:list={['align-top', i === 0 && 'border-t border-gray-200 dark:border-dark-600']}>
+                {i === 0 && (
+                  <>
+                    <td rowspan={sessions.length} class="py-4 px-5 whitespace-nowrap">{event.displayDate}</td>
+                    <td rowspan={sessions.length} class="py-4 px-5">
+                      <a href={linkFor(event)} class="font-medium text-dark-800 dark:text-white hover:text-primary-500 transition-colors">{event.title}</a>
+                      {upcoming && <span class="ml-2 bg-emerald-500 text-white text-xs font-semibold uppercase py-0.5 px-2 rounded-full">Upcoming</span>}
+                    </td>
+                  </>
+                )}
+                <td class:list={['py-4 px-5 min-w-[18rem]', i > 0 && 'pt-0']}>{session.title}</td>
+                <td class:list={['py-4 px-5 whitespace-nowrap', i > 0 && 'pt-0']}>{session.format ?? 'Talk'}</td>
+                {i === 0 && <td rowspan={sessions.length} class="py-4 px-5 whitespace-nowrap">{event.location}</td>}
+              </tr>
+            )))}
+          </tbody>
+        </table>
       </div>
     </div>
   </section>
 
-  <!-- Past Events Section -->
+  <!-- Event cards -->
   <section class="py-20">
     <div class="container mx-auto px-4 lg:px-8">
       <SectionTitle
-        title="Past Events"
-        subtitle="Previous conferences and events where I've spoken"
+        title="Where I've Been"
+        subtitle="Conferences and community events I've been part of"
       />
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-12">

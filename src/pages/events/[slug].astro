@@ -65,6 +65,12 @@ const hasHighlights = !!(event.attendees || event.highlights?.length || event.qu
               {event.location}
             </span>
           </div>
+          {event.writeUpUrl && (
+            <a href={event.writeUpUrl} class="inline-flex items-center mt-8 py-3 px-6 bg-primary-600 hover:bg-primary-700 text-white font-medium rounded-lg transition-colors">
+              Read the full write-up
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
+            </a>
+          )}
         </div>
         {cover && (
           <Image src={cover} alt={event.title} class="w-full max-h-[480px] object-cover object-top rounded-2xl shadow-2xl" width={1200} quality={90} />
