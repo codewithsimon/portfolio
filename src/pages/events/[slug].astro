@@ -136,6 +136,42 @@ const hasHighlights = !!(event.attendees || event.highlights?.length || event.qu
     </section>
   )}
 
+  <!-- Videos -->
+  {event.videos && event.videos.length > 0 && (
+    <section class="py-16 bg-dark-900">
+      <div class="container mx-auto px-4 lg:px-8 max-w-4xl">
+        <SectionTitle title={event.videos.length > 1 ? 'Videos' : 'Video'} />
+        <div class="space-y-8">
+          {event.videos.map(v => v.linkedinUrn ? (
+            <div class="flex justify-center">
+              <iframe
+                class="w-full max-w-[504px] h-[540px] rounded-xl bg-white"
+                src={`https://www.linkedin.com/embed/feed/update/${v.linkedinUrn}?collapsed=1`}
+                title={v.title}
+                frameborder="0"
+                loading="lazy"
+                allowfullscreen
+              ></iframe>
+            </div>
+          ) : (
+            <div class="relative w-full aspect-video overflow-hidden rounded-xl bg-dark-700">
+              <iframe
+                class="absolute inset-0 w-full h-full"
+                src={`https://www.youtube.com/embed/${v.youtubeId}`}
+                title={v.title}
+                frameborder="0"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen
+              ></iframe>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
   <!-- Photos -->
   {photos.length > 0 && (
     <section class="py-16 bg-dark-900">
