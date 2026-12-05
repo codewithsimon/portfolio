@@ -36,6 +36,14 @@ const featuredEvents = ['microsoft-ignite-2026', 'microsoft-build-2026', 'umbrac
 // Latest insights
 const latestPosts = [
   {
+    title: "What Does a Forward Deployed AI Engineer Actually Do? A 6-Month Roadmap for 2027",
+    date: "Dec 5, 2026",
+    category: "Technology Trends",
+    excerpt: "What FDEs actually do, the skills you need, and a practical six-month roadmap to start preparing for the role in 2027.",
+    imageUrl: "/images/forward-deployed-ai-engineer-roadmap-2027.jpg",
+    slug: "forward-deployed-ai-engineer-roadmap-2027"
+  },
+  {
     title: "You Can Organise Microsoft Ignite //localhost in Your City: Here's How",
     date: "Dec 3, 2026",
     category: "Community",
@@ -58,6 +66,22 @@ const latestPosts = [
     excerpt: "What judging Microsoft's global student startup competition was like, what made the strongest startups stand out, and my advice for future founders.",
     imageUrl: "/images/imagine-cup-2026-judge.jpg",
     slug: "imagine-cup-2026-judge"
+  },
+  {
+    title: "Microsoft Ignite 2026: A 328-Person Agent Lab, Two Lightning Talks and a Community Booth",
+    date: "Nov 22, 2026",
+    category: "Event",
+    excerpt: "Co-leading a hands-on multi-agent lab for 328 people, two lightning talks and booth duty at Microsoft Ignite 2026 in San Francisco.",
+    imageUrl: "/images/microsoft-ignite-2026.jpg",
+    slug: "microsoft-ignite-2026"
+  },
+  {
+    title: "Workplace Ninjas India 2026: Secure AI Agents Start with MCP",
+    date: "Nov 30, 2026",
+    category: "Event",
+    excerpt: "My session in New Delhi on building secure AI agents with MCP, and what IT pros and security leaders should know.",
+    imageUrl: "/images/workplace-ninjas-india-2026.jpg",
+    slug: "workplace-ninjas-india-2026"
   }
 ];
 
@@ -213,6 +237,31 @@ const azureConfStats = [
     </div>
   </section>
 
+  <!-- Latest Insights -->
+  <section class="py-32 bg-dark-900">
+    <div class="container mx-auto px-4 lg:px-8">
+      <SectionTitle 
+        title="Latest Insights" 
+        subtitle="Thoughts on technology leadership, innovation, and digital transformation"
+        alignment="center"
+      />
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-16">
+        {latestPosts.map(post => (
+          <div data-aos="fade-up" data-aos-delay={latestPosts.indexOf(post) * 100}>
+            <BlogCard {...post} />
+          </div>
+        ))}
+      </div>
+      
+      <div class="text-center mt-12" data-aos="fade-up">
+        <a href="/blog" class="inline-block py-3 px-8 bg-primary-600 hover:bg-primary-700 text-white font-medium rounded-lg transition-colors text-lg">
+          Read All Articles
+        </a>
+      </div>
+    </div>
+  </section>
+
   <!-- HackIndia Section -->
   <section class="py-32 bg-gradient-to-b from-dark-900 to-dark-800">
     <div class="container mx-auto px-4 lg:px-8">
@@ -336,28 +385,4 @@ const azureConfStats = [
     </div>
   </section>
 
-  <!-- Latest Insights -->
-  <section class="py-32 bg-dark-900">
-    <div class="container mx-auto px-4 lg:px-8">
-      <SectionTitle 
-        title="Latest Insights" 
-        subtitle="Thoughts on technology leadership, innovation, and digital transformation"
-        alignment="center"
-      />
-      
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-16">
-        {latestPosts.map(post => (
-          <div data-aos="fade-up" data-aos-delay={latestPosts.indexOf(post) * 100}>
-            <BlogCard {...post} />
-          </div>
-        ))}
-      </div>
-      
-      <div class="text-center mt-12" data-aos="fade-up">
-        <a href="/blog" class="inline-block py-3 px-8 bg-primary-600 hover:bg-primary-700 text-white font-medium rounded-lg transition-colors text-lg">
-          Read All Articles
-        </a>
-      </div>
-    </div>
-  </section>
 </Layout>
