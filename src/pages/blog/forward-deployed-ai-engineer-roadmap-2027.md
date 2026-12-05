@@ -123,7 +123,7 @@ If you already know some programming, here's how I'd organise six months:
 
 | Month | Focus |
 | --- | --- |
-| **1–2** | Build the basic application |
+| **1â€“2** | Build the basic application |
 | **3** | Add the model and company knowledge (prompts, structured outputs, RAG) |
 | **4** | Connect tools and business systems (tool calling, auth, MCP) |
 | **5** | Test it properly and deploy it (evals, monitoring, rollbacks) |
@@ -151,3 +151,13 @@ Find someone doing a **repetitive task**. Ask them to show you how it works.
 That one conversation gives you something real and useful to build, and it's the same skill you'll use every day as a forward deployed engineer.
 
 Good luck, and if you follow this roadmap, I'd love to see what you build.
+
+## Watch the video
+
+If you'd rather watch than read, here's the video version of this roadmap:
+
+<div style="max-width: 480px; margin: 1.5rem auto;">
+  <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 12px;">
+    <iframe src="https://www.youtube.com/embed/fb3K0wEoQn4" title="What Does a Forward Deployed AI Engineer Actually Do?" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0;" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  </div>
+</div>
