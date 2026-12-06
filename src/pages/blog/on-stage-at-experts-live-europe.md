@@ -3,6 +3,7 @@ layout: ../../layouts/BlogPost.astro
 title: On Stage at Experts Live Europe
 date: Sept 23-24, 2024
 category: Event
+tags: ["Speaking", "Azure"]
 excerpt: I had the privilege of joining a panel at Experts Live Europe 2024 in Budapest to discuss the future of AI in the enterprise and how Azure AI Foundry is shaping that journey.
 imageUrl: /images/Experts-Live-Europe-2024.jpeg
 slug: on-stage-at-experts-live-europe

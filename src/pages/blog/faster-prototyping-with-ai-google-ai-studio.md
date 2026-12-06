@@ -3,6 +3,7 @@ layout: ../../layouts/BlogPost.astro
 title: Faster Prototyping with AI - Google AI Studio
 date: May 04, 2025
 category: Gemini
+tags: ["Google", "Developer Tools"]
 excerpt: Explore how Google AI Studio is revolutionizing the prototyping process with advanced AI capabilities.
 imageUrl: /images/faster-prototyping-with-ai-google-ai-studio.jpg
 slug: faster-prototyping-with-ai-google-ai-studio

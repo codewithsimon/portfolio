@@ -3,6 +3,7 @@ layout: ../../layouts/BlogPost.astro
 title: AI Toolkit for Visual Studio Code
 date: May 22, 2025
 category: Technology Trends
+tags: ["Developer Tools", "Microsoft"]
 excerpt: Explore the new AI Toolkit for Visual Studio Code, enhancing developer productivity with intelligent code suggestions and automation.
 imageUrl: /images/beyond-the-hype-microsoft-build-&-google-io-unpack-the-agent-revolution.png
 slug: ai-toolkit-for-visual-studio-code

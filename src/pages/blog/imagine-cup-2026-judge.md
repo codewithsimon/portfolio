@@ -3,6 +3,7 @@ layout: ../../layouts/BlogPost.astro
 title: "I Was a Judge at Microsoft Imagine Cup 2026"
 date: Dec 3, 2025
 category: Event
+tags: ["Community", "Microsoft"]
 excerpt: I was honoured to serve as a judge for Microsoft Imagine Cup 2026, Microsoft's global student startup competition. Here is what judging was like, what made the strongest startups stand out, and my advice for founders thinking about entering next time.
 imageUrl: /images/imagine-cup-2026-judge.jpg
 slug: imagine-cup-2026-judge

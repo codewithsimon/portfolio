@@ -3,6 +3,7 @@ layout: ../../layouts/BlogPost.astro
 title: Beyond the Hype - Microsoft Build & Google I/O Unpack the Agent Revolution
 date: May 22, 2025
 category: Technology Trends
+tags: ["AI Agents", "Microsoft", "Google"]
 excerpt: Unpack the AI Agent revolution from Microsoft Build & Google I/O. Get key updates on Azure AI, Google's vision, and new tools. 
 imageUrl: /images/beyond-the-hype-microsoft-build-&-google-io-unpack-the-agent-revolution.png
 slug: beyond-the-hype-microsoft-build-&-google-io-unpack-the-agent-revolution

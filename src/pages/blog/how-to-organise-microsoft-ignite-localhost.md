@@ -3,6 +3,7 @@ layout: ../../layouts/BlogPost.astro
 title: "You Can Organise Microsoft Ignite //localhost in Your City: Here's How"
 date: Dec 3, 2026
 category: Community
+tags: ["Community", "Microsoft"]
 excerpt: Microsoft Ignite //localhost lets anyone bring official Ignite sessions and labs to their local community through the Global AI Community. Here's who can host, the key dates, and how to plan a great event.
 imageUrl: /images/how-to-organise-microsoft-ignite-localhost.jpg
 slug: how-to-organise-microsoft-ignite-localhost
