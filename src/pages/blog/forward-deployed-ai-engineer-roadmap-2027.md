@@ -3,6 +3,7 @@ layout: ../../layouts/BlogPost.astro
 title: "What Does a Forward Deployed AI Engineer Actually Do? A 6-Month Roadmap for 2027"
 date: Dec 5, 2026
 category: Technology Trends
+tags: ["Careers", "AI Agents"]
 excerpt: You've seen the title "Forward Deployed AI Engineer", but what does the job involve? Here's what FDEs actually do, the skills you need, and a practical six-month roadmap to start preparing for the role in 2027.
 imageUrl: /images/forward-deployed-ai-engineer-roadmap-2027.jpg
 slug: forward-deployed-ai-engineer-roadmap-2027

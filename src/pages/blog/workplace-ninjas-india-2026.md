@@ -3,6 +3,7 @@ layout: ../../layouts/BlogPost.astro
 title: "Workplace Ninjas India 2026: Secure AI Agents Start with MCP"
 date: Nov 30, 2026
 category: Event
+tags: ["Speaking", "AI Agents"]
 excerpt: My session at Workplace Ninjas India 2026 in New Delhi, "I Was Building AI Agents the Wrong Way. Secure AI Starts with MCP.", and what IT pros and security leaders should know about building secure AI agents.
 imageUrl: /images/workplace-ninjas-india-2026.jpg
 slug: workplace-ninjas-india-2026

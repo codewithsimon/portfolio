@@ -3,6 +3,7 @@ layout: ../../layouts/BlogPost.astro
 title: My Top Picks - Essential AI Certifications to Boost Your Career
 date: June 18, 2025
 category: Technology Trends
+tags: ["Careers", "Learning"]
 excerpt: I've hand-picked essential AI certifications! Discover top programs from Google, AWS, Microsoft, and DataCamp - topics, costs, and validity.
 imageUrl: /images/my-top-picks-essential-ai-certifications-to-boost-your-career.jpg
 slug: my-top-picks-essential-ai-certifications-to-boost-your-career

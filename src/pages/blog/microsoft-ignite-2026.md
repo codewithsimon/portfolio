@@ -3,6 +3,7 @@ layout: ../../layouts/BlogPost.astro
 title: "Microsoft Ignite 2026: A 328-Person Agent Lab, Two Lightning Talks and a Community Booth"
 date: Nov 22, 2026
 category: Event
+tags: ["Speaking", "AI Agents", "Microsoft"]
 excerpt: My week at Microsoft Ignite 2026 in San Francisco, co-leading the hands-on lab "Building multi-agent systems. Lost in San Francisco" for 328 people, giving two lightning talks, and doing booth duty at the Find Your Community booth.
 imageUrl: /images/microsoft-ignite-2026.jpg
 slug: microsoft-ignite-2026

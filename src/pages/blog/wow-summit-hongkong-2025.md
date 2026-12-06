@@ -3,6 +3,7 @@ layout: ../../layouts/BlogPost.astro
 title: WOW Summit HongKong 2025
 date: Sept 09, 2025
 category: Event
+tags: ["Speaking", "Azure"]
 excerpt: I had the privilege of speaking at WOW Summit Hong Kong 2025, where I shared strategies for building cost-effective generative AI workflows on Azure AI Foundry.
 imageUrl: /images/wow-summit-hongkong-2025.jpg
 slug: wow-summit-hongkong-2025

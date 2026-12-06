@@ -3,6 +3,7 @@ layout: ../../layouts/BlogPost.astro
 title: "Ignite 2026, Explained: 7 New MAI Models"
 date: Nov 19, 2026
 category: Technology Trends
+tags: ["AI Models", "Microsoft"]
 excerpt: At Microsoft Ignite 2026, Microsoft AI launched seven new MAI models for coding, cyber defense, images, voice, transcription and routing, all built around price-performance. Here is what each one does and why it matters for developers.
 imageUrl: /images/mai-models-ignite-2026.jpg
 slug: mai-models-ignite-2026

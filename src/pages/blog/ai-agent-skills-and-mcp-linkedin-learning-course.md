@@ -3,6 +3,7 @@ layout: ../../layouts/BlogPost.astro
 title: "My New LinkedIn Learning Course: AI Agent Skills and MCP"
 date: Dec 3, 2026
 category: Technology Trends
+tags: ["AI Agents", "Learning"]
 excerpt: My new LinkedIn Learning course, "AI Agent Skills and MCP - Building the Right AI Agent Pattern", shows you when to use agent skills, when to use MCP, and when to combine both.
 imageUrl: /images/ai-agent-skills-and-mcp-linkedin-learning-course.png
 slug: ai-agent-skills-and-mcp-linkedin-learning-course

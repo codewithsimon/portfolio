@@ -3,6 +3,7 @@ layout: ../../layouts/BlogPost.astro
 title: My Session on Getting Started with Azure AI Foundry in Nepal
 date: Nov 15, 2024
 category: Event
+tags: ["Speaking", "Azure"]
 excerpt: On November 15, 2024, I delivered a beginner-friendly session in Nepal on getting started with Azure AI Foundry, guiding participants through their first steps in building generative AI solutions.
 imageUrl: /images/my-session-on-getting-started-with-azure-ai-foundry-in-nepal.jpg
 slug: my-session-on-getting-started-with-azure-ai-foundry-in-nepal

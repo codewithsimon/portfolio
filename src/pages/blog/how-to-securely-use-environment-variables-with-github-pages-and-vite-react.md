@@ -3,6 +3,7 @@ layout: ../../layouts/BlogPost.astro
 title: How to Securely Use Environment Variables with GitHub Pages and Vite + React
 date: June 11, 2025
 category: Technology Trends
+tags: ["Developer Tools", "Web Development"]
 excerpt: Unpack the AI Agent revolution from Microsoft Build & Google I/O. Get key updates on Azure AI, Google's vision, and new tools. 
 imageUrl: /images/how-to-securely-use-environment-variables-with-github-pages-and-vite-react.jpg
 slug: how-to-securely-use-environment-variables-with-github-pages-and-vite-react
