@@ -7,6 +7,8 @@ const { frontmatter } = Astro.props;
 <Layout 
   title={`${frontmatter.title} - Stephen Simon's Blog`}
   description={frontmatter.excerpt}
+  image={frontmatter.imageUrl}
+  type="article"
 >
   <article class="pt-32">
     <!-- Hero Section -->

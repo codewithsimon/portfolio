@@ -13,12 +13,21 @@ import '@fontsource/montserrat/700.css';
 interface Props {
   title: string;
   description?: string;
+  /** Social share preview image: root-relative path or absolute URL */
+  image?: string;
+  type?: 'website' | 'article';
 }
 
 const { 
   title, 
-  description = "Stephen Simon - Program Manager | Microsoft AI MVP | International Speaker"
+  description = "Stephen Simon - Program Manager | Microsoft AI MVP | International Speaker",
+  image = '/images/og-default.jpg',
+  type = 'website'
 } = Astro.props;
+
+const site = Astro.site ?? Astro.url;
+const canonicalUrl = new URL(Astro.url.pathname, site).href;
+const imageUrl = new URL(image, site).href;
 ---
 
 <!doctype html>
@@ -30,6 +39,20 @@ const {
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={description} />
     <title>{title}</title>
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- Social share previews -->
+    <meta property="og:site_name" content="Stephen Simon" />
+    <meta property="og:type" content={type} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:alt" content={title} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl} />
     <ViewTransitions />
 
     <!-- AOS Animation Library -->

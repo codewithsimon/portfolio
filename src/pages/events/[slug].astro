@@ -27,12 +27,15 @@ async function lightboxItem(img: ImageMetadata) {
 const photos = await Promise.all(event.photos.map(lightboxItem));
 const proofs = await Promise.all(event.proofs.map(async p => ({ ...(await lightboxItem(p.image)), caption: p.caption })));
 
+const shareImage = cover ? (await getImage({ src: cover, width: 1200, format: 'jpg' })).src : undefined;
+
 const hasHighlights = !!(event.attendees || event.highlights?.length || event.quotes?.length);
 ---
 
 <Layout
   title={`${event.title} - Stephen Simon`}
   description={`${event.sessions.map(s => s.title).join(' · ') || event.description} (${event.displayDate}, ${event.location})`}
+    image={shareImage}
 >
   <!-- Hero -->
   <section class="relative pt-32 pb-20 bg-dark-900 overflow-hidden">
