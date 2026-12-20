@@ -1,0 +1,14 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Simon;Stephen;;;
+FN:Stephen Simon
+ORG:Global AI Community
+TITLE:Program Manager
+EMAIL;TYPE=INTERNET:a.stephensimon@outlook.com
+URL:https://codewithsimon.dev/connect
+X-SOCIALPROFILE;TYPE=linkedin:https://www.linkedin.com/in/codewithsimon/
+X-SOCIALPROFILE;TYPE=youtube:https://youtube.com/@StephenSimon
+X-SOCIALPROFILE;TYPE=x:https://x.com/codewithsimon
+X-SOCIALPROFILE;TYPE=github:https://github.com/codewithsimon
+NOTE:Microsoft AI MVP · International Speaker
+END:VCARD
