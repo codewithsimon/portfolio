@@ -16,13 +16,16 @@ interface Props {
   /** Social share preview image: root-relative path or absolute URL */
   image?: string;
   type?: 'website' | 'article';
+  /** Hide the site navbar and footer (e.g. for the /connect link page) */
+  minimal?: boolean;
 }
 
 const { 
   title, 
   description = "Stephen Simon - Program Manager | Microsoft AI MVP | International Speaker",
   image = '/images/og-default.jpg',
-  type = 'website'
+  type = 'website',
+  minimal = false
 } = Astro.props;
 
 const site = Astro.site ?? Astro.url;
@@ -65,11 +68,11 @@ const imageUrl = new URL(image, site).href;
   </head>
   <body class="bg-dark-800 text-white transition-colors duration-300 overflow-x-hidden w-full">
     <div class="relative min-h-screen flex flex-col">
-      <Navbar />
+      {!minimal && <Navbar />}
       <main class="flex-grow">
         <slot />
       </main>
-      <Footer />
+      {!minimal && <Footer />}
     </div>
 
     <!--<script>
