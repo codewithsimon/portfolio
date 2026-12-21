@@ -78,7 +78,9 @@ const skills = [
   import 'swiper/css';
 
   function initSwiper() {
-    const swiper = new Swiper('.tech-logos', {
+    const el = document.querySelector<HTMLElement & { swiper?: Swiper }>('.tech-logos');
+    if (!el || el.swiper) return;
+    new Swiper(el, {
       modules: [Navigation, Autoplay],
       slidesPerView: 5,
       spaceBetween: 30,
@@ -107,9 +109,6 @@ const skills = [
     });
   }
 
-  // Initialize on page load
-  document.addEventListener('DOMContentLoaded', initSwiper);
-
-  // Initialize on view transitions
-  document.addEventListener('astro:after-swap', initSwiper);
+  // Runs on first load and after every view-transition navigation
+  document.addEventListener('astro:page-load', initSwiper);
 </script>
