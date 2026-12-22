@@ -1,9 +1,5 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Hero from '../components/Hero.astro';
-import SectionTitle from '../components/SectionTitle.astro';
-import EventCard from '../components/EventCard.astro';
-import BlogCard from '../components/BlogCard.astro';
 import ClientLogos from '../components/ClientLogos.astro';
 import TechnicalExpertise from '../components/TechnicalExpertise.astro';
 import TestimonialCard from '../components/TestimonialCard.astro';
@@ -11,30 +7,21 @@ import TestimonialCard from '../components/TestimonialCard.astro';
 // Images
 import { Image } from 'astro:assets';
 import herosection from '../assets/homepage/hero-section.jpg';
+import igniteLab from '../assets/events/microsoft-ignite-2026/photos/01-workshop-room.jpg';
 import hackindia from '../assets/homepage/HackIndia.jpg';
 import azureconference from '../assets/homepage/azure-conference.png';
 import agentcourse from '../assets/homepage/ai-agent-skills-and-mcp-course.png';
 import hollylehman from '../assets/testimonials/holly-lehman.jpeg';
 import isidorakatanic from '../assets/testimonials/isidora-katanic.jpg';
-import { eventBySlug, coverFor, linkFor, upcomingEvents } from '../data/events';
+import { eventBySlug, linkFor } from '../data/events';
 
 
 // Data for events
 const featuredEvents = ['microsoft-ignite-2026', 'microsoft-build-2026', 'umbraco-india-festival-2026']
-  .map(slug => eventBySlug(slug)!)
-  .map(event => ({
-    title: event.title,
-    date: event.displayDate,
-    location: event.location,
-    imageUrl: coverFor(event),
-    description: event.description,
-    sessionTitle: event.sessions[0]?.title,
-    upcoming: upcomingEvents.includes(event),
-    url: linkFor(event)
-  }));
+  .map(slug => eventBySlug(slug)!);
 
 // Latest insights
-const latestPosts = [
+const [leadPost, ...morePosts] = [
   {
     title: "Codex Community LIVE in New Delhi: A View from the Audience",
     date: "Dec 21, 2026",
@@ -136,41 +123,83 @@ const azureConfStats = [
   { number: "100+", label: "Sessions" },
   { number: "30+", label: "Countries" }
 ];
+
+const initiatives = [
+  {
+    title: 'Azure Conference',
+    image: azureconference,
+    alt: 'Stephen Simon presenting the Azure Conference on Microsoft Learn',
+    description: 'I lead the world’s largest Azure conference, bringing cloud experts and developers together across 30+ countries.',
+    stats: azureConfStats
+  },
+  {
+    title: 'HackIndia',
+    image: hackindia,
+    alt: 'A packed auditorium of HackIndia participants',
+    description: 'I organise India’s largest Web3 and AI hackathon series, where students team up to build their first projects.',
+    stats: hackIndiaStats
+  }
+];
 ---
 
 <Layout title="Stephen Simon - Program Manager at Global AI Community | Microsoft AI MVP | International Speaker">
   <!-- Hero Section -->
-  <section class="relative min-h-screen flex items-center justify-center bg-dark-900">
-    <div class="container mx-auto px-4 lg:px-8 py-20">
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-        <div class="text-left" data-aos="fade-right">
-          <h1 class="text-5xl lg:text-7xl font-bold mb-8 leading-tight bg-clip-text text-transparent bg-gradient-to-r from-white to-gray-400">
-            Stephen SIMON
-          </h1>
-          <p class="text-xl lg:text-2xl text-gray-300 mb-8 leading-relaxed mt-4">
-            Program Manager | Microsoft AI MVP | International Speaker
-          </p>
-          <div class="flex flex-wrap gap-4">
-            <a href="/about" class="py-3 px-8 bg-primary-600 hover:bg-primary-700 text-white font-medium rounded-lg transition-colors text-lg">
-              About Me
-            </a>
-          </div>
+  <section class="stage overflow-hidden pt-28 md:pt-32">
+    <div class="shell grid items-center md:grid-cols-[55%_45%]">
+      <div class="relative z-10 py-5 md:pb-16 md:pt-10">
+        <p class="eyebrow flex items-center gap-3"><span class="w-8 h-px bg-primary-400"></span>Microsoft AI MVP</p>
+        <h1 class="mt-4 text-[clamp(2.5rem,10.8vw,4.5rem)] md:text-[clamp(3rem,6.4vw,5.4rem)] font-bold tracking-[-0.055em] leading-tight">
+          Stephen <span class="text-primary-300">Simon</span>
+        </h1>
+        <p class="mt-5 text-lg lg:text-2xl leading-relaxed font-medium">I teach developers how to build AI agents.</p>
+        <p class="mt-3 max-w-lg text-gray-300 leading-relaxed lg:text-lg">
+          I’m a Program Manager at Global AI Community, an international speaker and a LinkedIn Learning instructor.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-x-6 gap-y-4 items-center">
+          <a href="/contact" class="rounded-lg bg-primary-600 hover:bg-primary-700 px-5 py-3 font-semibold transition-colors">Invite me to speak <span class="ml-2" aria-hidden="true">&nearr;</span></a>
+          <a href="/about" class="font-medium hover:text-primary-300">About me <span aria-hidden="true">&rarr;</span></a>
         </div>
-        <div class="relative" data-aos="fade-left">
-          <Image 
-            src={herosection}
-            alt="Stephen Simon" 
-            class="w-full h-[600px] object-cover rounded-2xl shadow-2xl"
-            quality={100}
-          />
-          <div class="absolute inset-0 bg-gradient-to-t from-dark-900 via-transparent to-transparent"></div>
-        </div>
+      </div>
+      <div class="portrait relative aspect-square w-full max-w-md md:max-w-none mx-auto">
+        <svg class="absolute inset-0 w-full h-full overflow-visible" viewBox="0 0 500 500" fill="none" aria-hidden="true">
+          <g stroke="#98aaff" stroke-opacity=".45" transform="rotate(-34 250 250)">
+            <ellipse cx="250" cy="250" rx="296" ry="170" />
+            <ellipse cx="250" cy="250" rx="280" ry="191" stroke-opacity=".2" />
+            <circle cx="546" cy="250" r="5" fill="#bccaff" />
+            <circle cx="-46" cy="250" r="4" fill="#99abff" />
+          </g>
+        </svg>
+        <Image src={herosection} alt="Stephen Simon speaking on stage" loading="eager" fetchpriority="high" quality={95} class="relative w-full" />
       </div>
     </div>
   </section>
 
   <!-- Client Logos Section -->
   <ClientLogos />
+
+  <section class="bg-dark-900 pt-16">
+    <div class="shell">
+      <div class="section-heading">
+        <h2>Talks & workshops</h2>
+        <a href="/events">All events <span aria-hidden="true">&rarr;</span></a>
+      </div>
+      <div class="grid md:grid-cols-[40%_1fr] gap-6 lg:gap-12">
+        <a href={linkFor(featuredEvents[0])} class="relative overflow-hidden rounded-2xl group">
+          <Image src={igniteLab} alt="The multi-agent lab at Microsoft Ignite" width={960} class="aspect-video w-full object-cover md:absolute md:h-full group-hover:scale-105 transition-transform duration-500" />
+          <span class="absolute inset-x-0 bottom-0 p-6 pt-16 bg-gradient-to-t from-black to-transparent font-semibold">328 developers in one lab &middot; Microsoft Ignite</span>
+        </a>
+        <div class="divide-y divide-white/15">
+          {featuredEvents.map(event => (
+            <a href={linkFor(event)} class="block group py-5 first:pt-0 last:pb-0">
+              <p class="text-xs text-primary-300">{event.displayDate} &middot; {event.location}</p>
+              <h3 class="my-1 text-xl lg:text-2xl font-bold group-hover:text-primary-300">{event.title} <span aria-hidden="true">&nearr;</span></h3>
+              <p class="text-sm text-gray-300">{event.sessions[0]?.title}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- Featured LinkedIn Learning Course -->
   <section class="py-16 bg-dark-900">
@@ -238,151 +267,101 @@ const azureConfStats = [
   </section>
 
   <!-- Latest Insights -->
-  <section class="py-32 bg-dark-900">
-    <div class="container mx-auto px-4 lg:px-8">
-      <SectionTitle 
-        title="Latest Insights" 
-        subtitle="Thoughts on AI agents, MCP, tech events and community building"
-        alignment="center"
-      />
-      
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-16">
-        {latestPosts.map(post => (
-          <div data-aos="fade-up" data-aos-delay={latestPosts.indexOf(post) * 100}>
-            <BlogCard {...post} />
-          </div>
+  <section class="bg-dark-900 pb-16">
+    <div class="shell">
+      <div class="section-heading">
+        <h2>Latest writing</h2>
+        <a href="/blog">All articles <span aria-hidden="true">&rarr;</span></a>
+      </div>
+      <div class="grid md:grid-cols-2 gap-8 lg:gap-12">
+        <a href={`/blog/${leadPost.slug}`} class="group">
+          <img src={leadPost.imageUrl} alt="" loading="lazy" class="rounded-2xl w-full aspect-video object-cover mb-5" />
+          <p class="text-sm text-primary-300">{leadPost.category} &middot; {leadPost.date}</p>
+          <h3 class="text-2xl lg:text-3xl font-bold my-3 group-hover:text-primary-300">{leadPost.title}</h3>
+          <p class="text-gray-300 leading-relaxed">{leadPost.excerpt}</p>
+        </a>
+        <div class="divide-y divide-white/15">
+          {morePosts.map(post => (
+            <a href={`/blog/${post.slug}`} class="flex gap-4 items-center group py-4 first:pt-0 last:pb-0">
+              <img src={post.imageUrl} alt="" loading="lazy" class="w-20 lg:w-28 aspect-[4/3] object-cover rounded-lg" />
+              <div>
+                <p class="text-xs text-primary-300 mb-1">{post.date}</p>
+                <h3 class="font-semibold leading-snug lg:text-lg group-hover:text-primary-300">{post.title}</h3>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-dark-800">
+    <div class="shell">
+      <div class="section-heading">
+        <h2>Community events I organise</h2>
+        <a href="/gallery">Photo gallery <span aria-hidden="true">&rarr;</span></a>
+      </div>
+      <div class="grid md:grid-cols-2 gap-12 md:gap-8">
+        {initiatives.map(item => (
+          <article class="flex flex-col">
+            <Image src={item.image} alt={item.alt} width={960} class="w-full rounded-2xl aspect-video object-cover" />
+            <h3 class="mt-6 text-3xl font-bold">{item.title}</h3>
+            <p class="my-4 text-gray-300 leading-relaxed">{item.description}</p>
+            <dl class="mt-auto border-t border-white/10 pt-5 grid grid-cols-2 gap-4">
+              {item.stats.map(stat => (
+                <div class="flex flex-col-reverse">
+                  <dt class="text-sm text-gray-300">{stat.label}</dt>
+                  <dd class="text-primary-300 font-bold text-2xl">{stat.number}</dd>
+                </div>
+              ))}
+            </dl>
+          </article>
         ))}
       </div>
-      
-      <div class="text-center mt-12" data-aos="fade-up">
-        <a href="/blog" class="inline-block py-3 px-8 bg-primary-600 hover:bg-primary-700 text-white font-medium rounded-lg transition-colors text-lg">
-          Read All Articles
-        </a>
-      </div>
     </div>
   </section>
 
-  <!-- HackIndia Section -->
-  <section class="py-32 bg-gradient-to-b from-dark-900 to-dark-800">
-    <div class="container mx-auto px-4 lg:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-        <div class="relative" data-aos="fade-right">
-          <Image 
-            src={hackindia}
-            alt="HackIndia Event" 
-            class="w-full rounded-2xl shadow-2xl"
-            quality={100}
-          />
-          <div class="absolute inset-0 bg-gradient-to-r from-dark-900/50 to-transparent rounded-2xl"></div>
-        </div>
-        
-        <div data-aos="fade-left">
-          <h2 class="text-4xl lg:text-5xl font-bold mb-6 text-white">
-            Organiser of HackIndia
-          </h2>
-          <p class="text-xl text-gray-300 mb-8">
-            India's largest Web3 and AI Hackathon series, empowering the next generation of innovators across the nation.
-          </p>
-          
-          <div class="grid grid-cols-2 gap-6">
-            {hackIndiaStats.map(stat => (
-              <div class="bg-dark-800/50 backdrop-blur-sm p-6 rounded-xl">
-                <div class="text-3xl font-bold text-primary-400 mb-2">{stat.number}</div>
-                <div class="text-gray-300">{stat.label}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Technical Expertise Section -->
   <TechnicalExpertise />
 
-  <!-- Azure Conference Section -->
-  <section class="py-32 bg-gradient-to-b from-dark-900 to-dark-800">
-    <div class="container mx-auto px-4 lg:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-        <div data-aos="fade-right">
-          <h2 class="text-4xl lg:text-5xl font-bold mb-6 text-white">
-            World's Largest Azure Conference
-          </h2>
-          <p class="text-xl text-gray-300 mb-8">
-            Organizing and leading the largest Azure-focused technology conference, bringing together global experts and innovators.
-          </p>
-          
-          <div class="grid grid-cols-2 gap-6">
-            {azureConfStats.map(stat => (
-              <div class="bg-primary-900/30 backdrop-blur-sm p-6 rounded-xl">
-                <div class="text-3xl font-bold text-primary-400 mb-2">{stat.number}</div>
-                <div class="text-gray-300">{stat.label}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-        
-        <div class="relative" data-aos="fade-left">
-          <Image 
-            src={azureconference}
-            alt="Stephen SIMON Speaking at World's Largest Azure Conference on Microsoft Learn" 
-            class="w-full rounded-2xl shadow-2xl"
-            quality={100}
-          />
-          <div class="absolute inset-0 bg-gradient-to-l from-dark-900/50 to-transparent rounded-2xl"></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Featured Speaking -->
-  <section class="py-32 bg-gradient-to-b from-dark-800 to-dark-900">
-    <div class="container mx-auto px-4 lg:px-8">
-      <SectionTitle 
-        title="Featured Speaking Engagements" 
-        subtitle="Inspiring audiences worldwide with insights on technology, leadership, and innovation"
-        alignment="center"
-      />
-      
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-16">
-        {featuredEvents.map(event => (
-          <div data-aos="fade-up" data-aos-delay={featuredEvents.indexOf(event) * 100}>
-            <EventCard {...event} />
-          </div>
-        ))}
-      </div>
-      
-      <div class="text-center mt-12" data-aos="fade-up">
-        <a href="/events" class="inline-block py-3 px-8 bg-primary-600 hover:bg-primary-700 text-white font-medium rounded-lg transition-colors text-lg">
-          View All Speaking Engagements
-        </a>
-      </div>
-    </div>
-  </section>
-
   <!-- Testimonials Section -->
-  <section class="py-32 bg-dark-900">
-    <div class="container mx-auto px-4 lg:px-8">
-      <SectionTitle 
-        title="What People Say" 
-        subtitle="Testimonials from industry leaders and community members"
-        alignment="center"
-      />
-      
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-16">
+  <section class="py-16 bg-dark-900">
+    <div class="shell">
+      <div class="section-heading">
+        <h2>What people say</h2>
+        <a href="/testimonials">All testimonials <span aria-hidden="true">&rarr;</span></a>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
         {featuredTestimonials.map(testimonial => (
           <div data-aos="fade-up" data-aos-delay={featuredTestimonials.indexOf(testimonial) * 100}>
             <TestimonialCard {...testimonial} />
           </div>
         ))}
       </div>
-      
-      <div class="text-center mt-12" data-aos="fade-up">
-        <a href="/testimonials" class="inline-block py-3 px-8 bg-primary-600 hover:bg-primary-700 text-white font-medium rounded-lg transition-colors text-lg">
-          View All Testimonials
-        </a>
-      </div>
     </div>
   </section>
 
 </Layout>
+
+<style>
+  .shell {
+    @apply max-w-6xl mx-auto w-[92%];
+  }
+  .stage {
+    background: radial-gradient(ellipse at 78% 60%, #20204a, transparent 48%), #080808;
+  }
+  .portrait img {
+    mask-image: radial-gradient(ellipse 48% 60% at 50% 42%, black 46%, transparent 96%);
+  }
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.18em] text-primary-300;
+  }
+  .section-heading {
+    @apply flex flex-wrap items-baseline justify-between gap-3 mb-8;
+  }
+  .section-heading h2 {
+    @apply text-3xl lg:text-4xl font-bold tracking-tight;
+  }
+  .section-heading a {
+    @apply text-sm text-primary-300 font-semibold hover:text-white;
+  }
+</style>

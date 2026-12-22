@@ -62,12 +62,9 @@ const clients = [
 ];
 ---
 
-<div class="py-20 bg-dark-800">
-  <div class="container mx-auto px-4 lg:px-8">
-    <div class="text-center mb-12" data-aos="fade-up">
-      <h2 class="text-3xl font-bold text-white mb-4">Brands & Communities I've Collaborated With</h2>
-      <p class="text-gray-300">From speaking engagements and conference partnerships to community-driven initiatives, here are some of the incredible organizations I've had the privilege to work with and contribute to</p>
-    </div>
+<div class="py-8 bg-dark-800 border-y border-white/10">
+  <div class="max-w-6xl mx-auto w-[92%]">
+    <h2 class="text-center text-xs uppercase tracking-[0.18em] text-gray-400 mb-6" style="font-family: inherit">Brands & communities I’ve worked with</h2>
     
     <div class="swiper client-logos" data-aos="fade-up">
       <div class="swiper-wrapper">
@@ -76,7 +73,7 @@ const clients = [
             <Image 
               src={client.logo} 
               alt={client.name}
-              class="h-12 object-contain filter brightness-0 invert opacity-50 hover:opacity-75 transition-opacity"
+              class="h-10 w-full object-contain filter brightness-0 invert opacity-75 hover:opacity-100 transition-opacity"
             />
           </div>
         ))}
